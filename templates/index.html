@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Strength Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Password Strength Checker</h1>
+    <p>Check how secure your password is.</p>
+
+    <form method="POST">
+
+        <input type="password"
+               id="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+
+        <button type="button" onclick="togglePassword()">
+            Show / Hide
+        </button>
+
+        <button type="submit">
+            Check Password
+        </button>
+
+    </form>
+
+    {% if strength %}
+        <h2>Password Strength: {{ strength }}</h2>
+    {% endif %}
+
+    {% if feedback %}
+        <h3>Suggestions</h3>
+
+        <ul>
+            {% for item in feedback %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <script>
+        function togglePassword() {
+
+            const input = document.getElementById("password");
+
+            if (input.type === "password") {
+                input.type = "text";
+            }
+            else {
+                input.type = "password";
+            }
+        }
+    </script>
+
+</body>
+</html>
